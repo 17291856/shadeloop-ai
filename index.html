@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循涼網 ShadeLoop AI — 退役太陽能板二壽命 × 街區微氣候熱島調適系統</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">SL</span>
+        <div>
+          <h1>循涼網 ShadeLoop AI</h1>
+          <p class="subtitle">2026–2027 環境部《環境關懷友善設計競賽》概念設計組互動原型 · Second-Life PV &amp; Urban Cooling</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="topbar-actions" aria-label="主要導覽與操作">
+      <a class="btn btn-forest" href="./boards/index.html">檢視 3 張 A2 橫式初審展板 ↗</a>
+      <button type="button" class="btn btn-outline" id="reset-all-btn">重設示範參數</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Quick Module Anchor Strip -->
+    <nav class="jump-bar" aria-label="模組快速跳轉">
+      <a href="#sec-microclimate">01 · 街區微氣候熱島 AI 模擬</a>
+      <a href="#sec-triage">02 · 退役光電板二壽命 AI 分級實驗室</a>
+      <a href="#sec-lca">03 · 透明 LCA 減碳模型與 AI 使用揭露</a>
+    </nav>
+
+    <!-- Section 01: Microclimate AI Simulator -->
+    <section id="sec-microclimate" class="module-card" aria-labelledby="h-microclimate">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 · CLIMATE RESILIENCE · 氣候韌性與濕度感知調控</span>
+          <h2 id="h-microclimate">AI 街區熱島微氣候遮陰與降溫模擬</h2>
+        </div>
+        <div class="site-pills" role="group" aria-label="選擇台灣示範場域" id="site-selector"></div>
+      </div>
+
+      <p class="site-desc" id="site-desc"></p>
+
+      <div class="sim-grid">
+        <!-- Controls -->
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-head">
+              <label for="hour-slider">模擬時間（太陽高度角動態變化）</label>
+              <strong id="hour-val">13:00</strong>
+            </div>
+            <input id="hour-slider" type="range" min="7" max="18" step="1" value="13" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="temp-slider">環境氣溫（°C）</label>
+              <strong id="temp-val">35.5°C</strong>
+            </div>
+            <input id="temp-slider" type="range" min="25" max="41" step="0.5" value="35.5" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="humidity-slider">相對濕度（&gt; 78% 自動停霧防悶熱）</label>
+              <strong id="humidity-val">72%</strong>
+            </div>
+            <input id="humidity-slider" type="range" min="45" max="92" step="1" value="72" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="panel-count-slider">部署退役光電板數量（片）</label>
+              <strong id="panel-count-val">12 片</strong>
+            </div>
+            <input id="panel-count-slider" type="range" min="4" max="24" step="2" value="12" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="retention-slider">Grade A 主棚板功率保持率（%）</label>
+              <strong id="retention-val">78%</strong>
+            </div>
+            <input id="retention-slider" type="range" min="50" max="92" step="1" value="78" />
+          </div>
+
+          <article class="ai-decision-box" id="ai-decision-box" aria-live="polite">
+            <div class="decision-badge" id="ai-mode-badge">AI 模式</div>
+            <p class="small" id="ai-mode-reason"></p>
+          </article>
+        </div>
+
+        <!-- Live SVG Street Cross-Section -->
+        <div class="visual-panel">
+          <div class="svg-frame">
+            <svg viewBox="0 0 640 310" class="street-svg" role="img" aria-label="街區退役光電遮陰棚微氣候剖面示意圖">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7f4ea" />
+                  <stop offset="100%" stop-color="#ebe6d8" />
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="640" height="255" fill="url(#skyGrad)" />
+              <rect x="0" y="255" width="640" height="55" fill="#d9d3c3" />
+              <line x1="0" y1="255" x2="640" y2="255" stroke="#16201c" stroke-width="2" />
+
+              <!-- Dynamic Sun & Rays -->
+              <g id="svg-sun-group">
+                <circle id="svg-sun" cx="460" cy="52" r="22" fill="#d47a16" />
+                <line id="svg-ray-1" x1="460" y1="52" x2="210" y2="128" stroke="#d47a16" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55" />
+                <line id="svg-ray-2" x1="460" y1="52" x2="430" y2="128" stroke="#d47a16" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55" />
+              </g>
+
+              <!-- Dynamic Ground Shadow -->
+              <polygon id="svg-shadow" points="165,255 475,255 505,268 145,268" fill="#1b5e4b" opacity="0.22" />
+
+              <!-- Canopy Pillars & Second-Life PV Roof -->
+              <line x1="185" y1="138" x2="185" y2="255" stroke="#16201c" stroke-width="6" />
+              <line x1="455" y1="126" x2="455" y2="255" stroke="#16201c" stroke-width="6" />
+              <polygon points="150,136 490,118 494,130 154,148" fill="#1b5e4b" stroke="#16201c" stroke-width="2" />
+              <!-- PV Cell Grid Lines -->
+              <line x1="235" y1="132" x2="237" y2="143" stroke="#f5f3ec" stroke-width="1.5" />
+              <line x1="320" y1="127" x2="322" y2="139" stroke="#f5f3ec" stroke-width="1.5" />
+              <line x1="405" y1="123" x2="407" y2="134" stroke="#f5f3ec" stroke-width="1.5" />
+
+              <!-- Mist & Airflow Indicators -->
+              <g id="svg-mist-group">
+                <circle cx="240" cy="170" r="3" fill="#1b5e4b" class="mist-dot" />
+                <circle cx="290" cy="186" r="3.5" fill="#1b5e4b" class="mist-dot" />
+                <circle cx="345" cy="168" r="3" fill="#1b5e4b" class="mist-dot" />
+                <circle cx="395" cy="188" r="3" fill="#1b5e4b" class="mist-dot" />
+                <circle cx="265" cy="204" r="2.5" fill="#1b5e4b" class="mist-dot" />
+                <circle cx="370" cy="206" r="2.5" fill="#1b5e4b" class="mist-dot" />
+              </g>
+              <g id="svg-fan-group">
+                <path d="M 225 154 C 245 162, 260 162, 280 154" fill="none" stroke="#1b5e4b" stroke-width="2" stroke-dasharray="4 3" class="airflow-line" />
+                <path d="M 350 150 C 370 158, 390 158, 410 150" fill="none" stroke="#1b5e4b" stroke-width="2" stroke-dasharray="4 3" class="airflow-line" />
+              </g>
+
+              <!-- Pedestrian & Bench Silhouette -->
+              <rect x="275" y="232" width="90" height="8" rx="2" fill="#5b6661" />
+              <line x1="286" y1="240" x2="286" y2="255" stroke="#5b6661" stroke-width="4" />
+              <line x1="354" y1="240" x2="354" y2="255" stroke="#5b6661" stroke-width="4" />
+              <circle cx="222" cy="198" r="9" fill="#16201c" />
+              <path d="M 213 210 L 231 210 L 235 255 L 226 255 L 222 232 L 218 255 L 209 255 Z" fill="#16201c" />
+
+              <!-- Temperature Comparison Callouts -->
+              <g transform="translate(20, 178)">
+                <rect width="122" height="58" rx="6" fill="#fbece8" stroke="#c8432b" stroke-width="1.5" />
+                <text x="10" y="20" class="svg-label-hot">棚外曝曬體感</text>
+                <text x="10" y="45" class="svg-temp-hot" id="svg-temp-out">40.2°C</text>
+              </g>
+
+              <g transform="translate(496, 178)">
+                <rect width="124" height="58" rx="6" fill="#eaf4f0" stroke="#1b5e4b" stroke-width="1.5" />
+                <text x="10" y="20" class="svg-label-cool">棚下調適體感</text>
+                <text x="10" y="45" class="svg-temp-cool" id="svg-temp-in">34.8°C</text>
+              </g>
+
+              <text x="16" y="286" class="svg-caption" id="svg-footer-caption">
+                日照角度 72° · 日射 890 W/m² · 70% Grade A 主棚發電 / 30% Grade B 被動隔熱
+              </text>
+            </svg>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-forest">
+              <span class="kpi-label">棚下體感降幅</span>
+              <strong class="kpi-value" id="kpi-drop">-5.4°C</strong>
+              <span class="kpi-sub" id="kpi-surface">鋪面降溫 -14.2°C</span>
+            </article>
+            <article class="kpi-card kpi-amber">
+              <span class="kpi-label">退役板離網發電</span>
+              <strong class="kpi-value" id="kpi-power">1,740 W</strong>
+              <span class="kpi-sub" id="kpi-self">耗電 228 W · 100% 自給</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">每日清潔發電量</span>
+              <strong class="kpi-value" id="kpi-daily">5.9 kWh</strong>
+              <span class="kpi-sub" id="kpi-annual-co2">年減碳 933 kg CO₂e</span>
+            </article>
+            <article class="kpi-card kpi-forest">
+              <span class="kpi-label">10 年推估總減碳</span>
+              <strong class="kpi-value" id="kpi-ten-year">9,993 kg</strong>
+              <span class="kpi-sub" id="kpi-waste">避免廢棄 246 kg 光電板</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: PV Second-Life Triage Lab -->
+    <section id="sec-triage" class="module-card" aria-labelledby="h-triage">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 · RESOURCE CIRCULARITY · 退役光電板 AI 健康分級與安全攔截</span>
+          <h2 id="h-triage">退役光電板二壽命 AI 分級實驗室</h2>
+        </div>
+        <button type="button" class="btn btn-amber" id="apply-to-site-btn">套用此板效率至上方街區模擬 ↑</button>
+      </div>
+
+      <div class="preset-row" id="panel-presets" role="group" aria-label="載入台灣常見退役或受災光電板樣本"></div>
+
+      <div class="triage-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-head">
+              <label for="pv-retention">實測功率保持率（%）</label>
+              <strong id="pv-retention-val">78%</strong>
+            </div>
+            <input id="pv-retention" type="range" min="10" max="100" step="1" value="78" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="pv-crack">EL 微裂紋面積比（&gt; 45% 安全強制淘汰）</label>
+              <strong id="pv-crack-val">14%</strong>
+            </div>
+            <input id="pv-crack" type="range" min="0" max="90" step="1" value="14" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="pv-backsheet">背板絕緣健康度（&lt; 40% 安全淘汰）</label>
+              <strong id="pv-backsheet-val">86%</strong>
+            </div>
+            <input id="pv-backsheet" type="range" min="10" max="100" step="1" value="86" />
+          </div>
+
+          <div class="control-item inline-switch">
+            <label for="pv-frame">鋁框結構完整無變形</label>
+            <input id="pv-frame" type="checkbox" checked />
+          </div>
+
+          <div class="two-col">
+            <div class="control-item">
+              <label for="pv-watt" class="small">出廠額定功率 (W)</label>
+              <input id="pv-watt" type="number" min="100" max="650" value="340" />
+            </div>
+            <div class="control-item">
+              <label for="pv-weight" class="small">單片重量 (kg)</label>
+              <input id="pv-weight" type="number" min="10" max="40" step="0.5" value="21.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="triage-result-panel" id="triage-result" aria-live="polite">
+          <div class="grade-header">
+            <span class="grade-badge grade-a" id="grade-badge">Grade A</span>
+            <div>
+              <h3 id="grade-title">自供電微氣候主棚模組</h3>
+              <p class="small muted" id="grade-route"></p>
+            </div>
+          </div>
+
+          <div class="health-meter-wrap">
+            <div class="control-head">
+              <span>AI 綜合健康指數</span>
+              <strong id="health-score-text">84 / 100</strong>
+            </div>
+            <div class="meter-track"><span id="health-meter-fill" style="width:84%"></span></div>
+          </div>
+
+          <ul class="reason-list" id="triage-reasons"></ul>
+
+          <div class="mini-stats">
+            <div><span class="small muted">延長服役</span><strong id="pv-years">+9 年</strong></div>
+            <div><span class="small muted">可用出力</span><strong id="pv-usable-watt">265.2 W</strong></div>
+            <div><span class="small muted">避免廢棄</span><strong id="pv-waste">21.5 kg</strong></div>
+            <div><span class="small muted">單片終身減碳</span><strong id="pv-co2">1,490 kg</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Transparent LCA & AI Disclosure -->
+    <section id="sec-lca" class="module-card" aria-labelledby="h-lca">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 · TRANSPARENT LCA &amp; GOVERNANCE · 量化模型邊界與誠信 AI 揭露</span>
+          <h2 id="h-lca">10 年減碳推估對比與 AI 使用揭露摘要</h2>
+        </div>
+      </div>
+
+      <div class="lca-grid">
+        <div class="lca-chart-box">
+          <h3>單座街區示範棚（<span id="lca-panel-count">12</span> 片板）生命週期碳效益推估對比</h3>
+          <svg viewBox="0 0 540 185" class="lca-svg" role="img" aria-label="直接破碎回收與循涼網二壽命再利用減碳比較圖">
+            <text x="10" y="34" class="svg-bar-label">方案 A：直接廢棄破碎回收（消耗處理能）</text>
+            <rect x="10" y="44" width="60" height="24" rx="4" fill="#c8432b" />
+            <text id="lca-bar-a-text" x="78" y="61" class="svg-bar-val">-216 kg CO₂e（純耗能排碳）</text>
+
+            <text x="10" y="104" class="svg-bar-label">方案 B：循涼網二壽命遮陰＋發電（9 年延壽推估）</text>
+            <rect id="lca-bar-b-rect" x="10" y="114" width="400" height="26" rx="4" fill="#1b5e4b" />
+            <text id="lca-bar-b-text" x="18" y="132" class="svg-bar-val-light">+9,993 kg CO₂e 避免排放</text>
+
+            <text x="10" y="168" class="svg-caption">
+              模型基準：台灣電力排碳係數 0.494 kg CO₂e/kWh、等效日照 3.4h/日、取代新製遮陽鋁材隱含碳排 115 kg/片（工程推估值，非實測數據）。
+            </text>
+          </svg>
+        </div>
+
+        <aside class="disclosure-summary">
+          <h3>比賽規定「AI 使用揭露」透明摘要</h3>
+          <ul class="small">
+            <li><strong>本作品如何運用 AI：</strong>內建兩套可驗證 AI 邏輯——（1）多指標光電板健康分級與安全異常攔截；（2）台灣高濕度感知（&gt; 78% RH 自動停霧切風扇）微氣候調控。</li>
+            <li><strong>原創與人工主導：</strong>所有台灣痛點定義、安全閾值、系統架構與減碳邊界皆由參賽者主導設計，開發輔助與文案整理過程已完整記錄於 <a href="./AI_DISCLOSURE_ZH.md" target="_blank" rel="noopener">AI 使用揭露申明書</a>。</li>
+          </ul>
+          <div class="doc-links">
+            <a href="./boards/index.html">開啟 3 張 A2 橫式展板</a>
+            <a href="./ENTRY_FORM_ZH.md" target="_blank" rel="noopener">報名表單文案</a>
+            <a href="./SETUP_ZH.md" target="_blank" rel="noopener">4 步驟交件指南</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

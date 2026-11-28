@@ -1,0 +1,19 @@
+{
+  "name": "shadeloop-ai",
+  "version": "1.0.0",
+  "description": "循涼網 ShadeLoop AI — 退役太陽能板二壽命 AI 分級 × 台灣街區微氣候熱島調適遮陰系統（2026-2027 環境部環境關懷友善設計競賽）",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "probe": "node scripts/probe.mjs"
+  },
+  "keywords": [
+    "circular-economy",
+    "second-life-pv",
+    "urban-heat-island",
+    "climate-resilience",
+    "efdesign"
+  ],
+  "license": "MIT"
+}
