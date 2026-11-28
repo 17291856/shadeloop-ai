@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循涼網 ShadeLoop AI — 3 張 A2 橫式初審展示看板（594mm × 420mm）</title>
+  <link rel="stylesheet" href="./boards.css" />
+</head>
+<body>
+  <header class="screen-toolbar">
+    <div class="toolbar-left">
+      <a class="tbtn" href="../index.html">← 回到互動原型</a>
+      <strong>2026–2027 環境關懷友善設計競賽 · 概念設計組 · A2 橫式展板（594 × 420 mm）</strong>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" class="tbtn active" data-filter="all">全部顯示 (3)</button>
+      <button type="button" class="tbtn" data-filter="1">展板 1</button>
+      <button type="button" class="tbtn" data-filter="2">展板 2</button>
+      <button type="button" class="tbtn" data-filter="3">展板 3</button>
+      <button type="button" class="tbtn tbtn-primary" id="print-boards-btn">列印 / 另存 A2 橫式 PDF</button>
+    </div>
+  </header>
+
+  <main class="boards-stack">
+    <!-- ==================== BOARD 1 ==================== -->
+    <article class="a2-board" data-board="1">
+      <header class="board-head">
+        <div>
+          <span class="board-tag">2026–2027 環境部環境關懷友善設計競賽 · 概念設計組 · 1 / 3</span>
+          <h1>循涼網 ShadeLoop AI</h1>
+          <p class="board-sub">退役太陽能板二壽命 AI 分級 × 台灣街區微氣候熱島調適遮陰系統</p>
+        </div>
+        <div class="board-meta">
+          <span>資源循環 × 氣候韌性 × AI 運用</span>
+          <strong>A2 LANDSCAPE · 594 × 420 mm</strong>
+        </div>
+      </header>
+
+      <div class="b1-grid">
+        <!-- Pain points -->
+        <section class="panel">
+          <h2>台灣雙重環境痛點：光電汰換浪潮 × 街區極端高溫</h2>
+          <div class="pain-cards">
+            <div class="pain-item hot">
+              <span class="pain-kicker">痛點 01｜資源循環危機</span>
+              <strong>早期光電板邁入除役與風災汰換期</strong>
+              <p>許多汰換或邊角微裂板仍保有 65%–82% 發電能力與完整鋼化玻璃鋁框，直接送進高耗能破碎拆解，造成高價值材料降級浪費。</p>
+            </div>
+            <div class="pain-item amber">
+              <span class="pain-kicker">痛點 02｜都市熱島脆弱族群</span>
+              <strong>高齡步行廊道與候車亭體感破 40°C</strong>
+              <p>傳統市場、公車站與社區步道缺乏遮陰與電力接點，高齡者與通勤族曝曬風險高；台灣夏季高濕更讓傳統噴霧降溫易變濕悶。</p>
+            </div>
+          </div>
+
+          <div class="grade-ladder">
+            <h3>三級分流規則（源自 AI 分級引擎，門檻公開可驗證）</h3>
+            <div class="grade-row a"><span class="g-badge">Grade A</span><div><strong>功率保持率 ≥ 70% 且健康指數 ≥ 72</strong><p>無安全攔截 ➔ 編入街區遮陰主棚，並聯離網微儲能供電。</p></div></div>
+            <div class="grade-row b"><span class="g-badge">Grade B</span><div><strong>功率保持率 ≥ 45% 且健康指數 ≥ 50</strong><p>不接電，僅作被動遮陽隔熱副棚，延長材料使用年限。</p></div></div>
+            <div class="grade-row c"><span class="g-badge">Grade C</span><div><strong>微裂紋 &gt; 45%、背板 &lt; 40% 或鋁框變形</strong><p>安全閘門強制攔截，轉合法回收拆解，絕不進入街區。</p></div></div>
+          </div>
+
+          <div class="core-thesis">
+            <strong>核心原創構想：</strong>
+            用 AI 為每片退役光電板「健康分級」——安全可發電者編入街區遮陰主棚離網自給供電，無電力價值但結構完整者改作被動抗熱副棚，在街口形成會「看濕度調節降溫」的循環微氣候綠洲。
+          </div>
+        </section>
+
+        <!-- Exploded System SVG -->
+        <section class="panel">
+          <h2>系統結構分解圖（快拆模組化街區遮陰棚）</h2>
+          <svg viewBox="0 0 580 340" class="board-svg" role="img" aria-label="循涼網模組化結構分解圖">
+            <rect width="580" height="340" rx="8" fill="#faf8f2" stroke="#d4cfc0" />
+
+            <!-- Layer 1: PV Roof -->
+            <g transform="translate(45, 52)">
+              <polygon points="40,34 450,14 480,44 70,64" fill="#1b5e4b" stroke="#16201c" stroke-width="2" />
+              <line x1="160" y1="28" x2="188" y2="57" stroke="#f5f3ec" stroke-width="1.5" />
+              <line x1="280" y1="22" x2="308" y2="51" stroke="#f5f3ec" stroke-width="1.5" />
+              <line x1="390" y1="17" x2="418" y2="46" stroke="#f5f3ec" stroke-width="1.5" />
+              <text x="-33" y="-14" class="svg-b-title">① 退役太陽能板分級混編屋頂（Grade A 自供電 70% + Grade B 隔熱 30%）</text>
+            </g>
+
+            <!-- Layer 2: Recycled Aluminum Frame -->
+            <g transform="translate(45, 138)">
+              <rect x="65" y="18" width="380" height="14" rx="3" fill="#8b9691" stroke="#16201c" stroke-width="1.5" />
+              <line x1="115" y1="32" x2="115" y2="168" stroke="#16201c" stroke-width="6" />
+              <line x1="395" y1="32" x2="395" y2="168" stroke="#16201c" stroke-width="6" />
+              <text x="12" y="12" class="svg-b-title">② 再生鋁快拆結構桁架（免水泥開挖，配重底座可移設街區熱點）</text>
+            </g>
+
+            <!-- Layer 3: Controller & Cooling Nodes -->
+            <g transform="translate(150, 212)">
+              <rect x="0" y="0" width="150" height="58" rx="6" fill="#fdf4e7" stroke="#d47a16" stroke-width="2" />
+              <text x="10" y="21" class="svg-b-bold">③ 離網儲能 AI 盒</text>
+              <text x="10" y="40" class="svg-b-sub">MPPT + 溫濕感測</text>
+            </g>
+
+            <g transform="translate(320, 212)">
+              <rect x="0" y="0" width="150" height="58" rx="6" fill="#eaf4f0" stroke="#1b5e4b" stroke-width="2" />
+              <text x="10" y="21" class="svg-b-bold">④ 雙模降溫模組</text>
+              <text x="10" y="40" class="svg-b-sub">DC 風扇 + 脈衝微霧</text>
+            </g>
+
+            <text x="20" y="322" class="svg-b-cap">註：Grade A 採低壓直流並聯避免高壓風險；Grade B 物理斷路僅作遮陽隔熱板材。</text>
+          </svg>
+          <div class="why-grid">
+            <div><strong>免開挖・可移設</strong><p>配重底座與快拆桁架，部署於市場、站牌、綠廊不需動土。</p></div>
+            <div><strong>離網自給</strong><p>Grade A 並聯低壓直流供風扇、微霧與感測，免拉市電。</p></div>
+            <div><strong>濕度感知</strong><p>RH &gt; 78% 自動停霧改風扇，避免高濕環境越噴越悶。</p></div>
+            <div><strong>安全第一</strong><p>異常板由安全閘門攔截，絕不上街，Grade B 物理斷路僅作遮陽。</p></div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== BOARD 2 ==================== -->
+    <article class="a2-board" data-board="2">
+      <header class="board-head">
+        <div>
+          <span class="board-tag">2026–2027 環境部環境關懷友善設計競賽 · 概念設計組 · 2 / 3</span>
+          <h1>AI 雙引擎架構 × 安全閘門 × 可互動網頁原型</h1>
+          <p class="board-sub">AI 二壽命分級模型 × 台灣高濕度感知微氣候調適演算法</p>
+        </div>
+        <div class="board-meta">
+          <span>AI 運用亮點與技術可行性</span>
+          <strong>A2 LANDSCAPE · 594 × 420 mm</strong>
+        </div>
+      </header>
+
+      <div class="b2-grid">
+        <section class="panel">
+          <h2>AI 雙引擎決策流程與安全邊界</h2>
+          <div class="flow-card">
+            <div class="flow-step">
+              <span class="step-num">AI 引擎 1</span>
+              <strong>退役光電板二壽命健康分級</strong>
+              <p>輸入：功率保持率（45%）＋ EL 微裂紋比（30%）＋ 背板絕緣健康度（25%）＋ 鋁框完整性。</p>
+              <div class="gate-alert">安全閘門：微裂紋 &gt; 45%、背板 &lt; 40% 或鋁框變形 ➔ 強制攔截為 Grade C 拆解回收，絕不進入街區。</div>
+            </div>
+
+            <div class="flow-step">
+              <span class="step-num amber">AI 引擎 2</span>
+              <strong>台灣高濕感知微氣候降溫控制</strong>
+              <p>結合日照仰角、環境氣溫與相對濕度（RH）即時動態決策降溫策略與電力調度：</p>
+              <ul>
+                <li><strong>RH &lt;= 78% 且高溫：</strong>啟動「遮陰＋脈衝微霧＋氣流」，最大化蒸發降溫。</li>
+                <li><strong>RH &gt; 78%（台灣高濕陷阱）：</strong>AI 主動停霧防悶熱，改為「純 DC 對流風扇＋遮陰」。</li>
+                <li><strong>氣溫 &lt; 28°C：</strong>純遮陰待機，電力全數回充離網電池。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>可實機操作之互動原型驗證（實機截圖・零依賴純瀏覽器執行）</h2>
+          <div class="shot-grid">
+            <figure class="shot">
+              <img src="./shots/shot-taipei-scene.png" alt="台北雙連市場 13:00 降溫模式截圖" />
+              <img src="./shots/shot-taipei-ai.png" alt="AI 決策：遮陰＋脈衝微霧＋氣流" />
+              <figcaption><strong>① 台北雙連市場 13:00（35.5°C / 72% RH）</strong>濕度 ≤ 78%：遮陰＋微霧＋氣流，體感降 -5.1°C，離網發電 1,766 W &gt; 耗電 228 W。</figcaption>
+            </figure>
+            <figure class="shot hot">
+              <img src="./shots/shot-humid-scene.png" alt="85% 高濕停霧切換截圖" />
+              <img src="./shots/shot-humid-ai.png" alt="AI 決策：高濕停霧・純氣流" />
+              <figcaption><strong>② 高濕情境（34°C / 85% RH）</strong>RH &gt; 78%：AI 自動停霧改純氣流，降溫負載由 228 W 降至 144 W（-37%），避免越噴越悶。</figcaption>
+            </figure>
+          </div>
+          <figure class="shot wide danger">
+            <img src="./shots/shot-gradeC.png" alt="Grade C 安全攔截截圖" />
+            <figcaption><strong>③ 安全閘門：EL 微裂紋 60%（&gt; 45% 上限）➔ 強制判定 Grade C，禁止進入街區，轉回收拆解。</strong></figcaption>
+          </figure>
+          <p class="small muted" style="font-size:11px;line-height:1.35">
+            以上為本機互動原型之實機畫面；所有數值皆為「透明工程模型推估值」，非實地量測。已通過 11 項自動化演算法單元測試，評審可現場拖拉時間、氣溫、濕度與板材參數驗證。
+          </p>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== BOARD 3 ==================== -->
+    <article class="a2-board" data-board="3">
+      <header class="board-head">
+        <div>
+          <span class="board-tag">2026–2027 環境部環境關懷友善設計競賽 · 概念設計組 · 3 / 3</span>
+          <h1>台灣場域落地 × 10 年 LCA 減碳效益 × 永續機制</h1>
+          <p class="board-sub">從廢棄負擔轉化為高齡友善與減碳調適基礎設施</p>
+        </div>
+        <div class="board-meta">
+          <span>永續影響力與 AI 透明揭露</span>
+          <strong>A2 LANDSCAPE · 594 × 420 mm</strong>
+        </div>
+      </header>
+
+      <div class="b3-grid">
+        <section class="panel">
+          <h2>三大台灣在地熱點應用情境</h2>
+          <div class="site-cards">
+            <div class="site-c">
+              <strong>① 台北雙連傳統市場・高齡步行廊道</strong>
+              <p>12 片混編遮陰棚覆蓋採買動線，為長輩提供無障礙降溫休憩節點。</p>
+            </div>
+            <div class="site-c">
+              <strong>② 高雄鳳山公車候車與通學熱點</strong>
+              <p>針對午後強烈西曬部署 10 片棚架，免挖路面拉市電即可驅動風扇與即時溫度看板。</p>
+            </div>
+            <div class="site-c">
+              <strong>③ 台中草悟道社區綠廊休憩節點</strong>
+              <p>8 片雙面退役板搭配休憩長椅，提供社區單車與行人補水降溫站。</p>
+            </div>
+          </div>
+
+          <h2 style="margin-top:12px">公私協力循環商業模式</h2>
+          <p class="small">
+            <strong>光電案場／回收商</strong>提供降效退役板省去部分廢棄處理費 ➔ <strong>認證機構</strong>執行 EL 與絕緣分級貼標 ➔ <strong>地方政府／商圈企業 ESG 認養</strong>部署於街區熱點 ➔ <strong>9 年後</strong>統一回流高值拆解廠回收玻璃與矽鋁。
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>單座 12 片示範棚 10 年 LCA 推估效益</h2>
+          <svg viewBox="0 0 520 200" class="board-svg" role="img" aria-label="10年LCA碳效益推估比較圖">
+            <rect width="520" height="200" rx="8" fill="#faf8f2" stroke="#d4cfc0" />
+            <text x="16" y="34" class="svg-b-bold">方案 A：直接破碎回收（耗能與運輸排碳）</text>
+            <rect x="16" y="44" width="68" height="24" rx="4" fill="#c8432b" />
+            <text x="92" y="61" class="svg-b-hot">-216 kg CO₂e</text>
+
+            <text x="16" y="102" class="svg-b-bold">方案 B：循涼網二壽命遮陰＋發電（9 年延壽推估）</text>
+            <rect x="16" y="112" width="410" height="28" rx="4" fill="#1b5e4b" />
+            <text x="26" y="131" class="svg-b-light">+9,990 kg CO₂e 避免排放 · 延壽免廢棄 246 kg 光電板</text>
+
+            <text x="16" y="166" class="svg-b-cap">推估依據：台灣電力排碳係數 0.494 kg CO₂e/kWh、等效日照 3.4h/日、取代新製遮陽鋁材</text>
+            <text x="16" y="182" class="svg-b-cap">隱含碳排 115 kg/片（工程模型推估值，非實地長期量測數據）。</text>
+          </svg>
+
+          <table class="site-table">
+            <caption>三場域引擎推估對照（13:00 預設氣象，工程模型推估值）</caption>
+            <thead><tr><th>場域</th><th>氣溫／濕度</th><th>片數</th><th>體感降幅</th><th>離網發電／耗電</th><th>10 年避免排放</th></tr></thead>
+            <tbody>
+              <tr><td>台北雙連市場</td><td>35.5°C / 72%</td><td>12</td><td>-5.1°C</td><td>1,766 W / 228 W</td><td>9,990 kg CO₂e</td></tr>
+              <tr><td>高雄鳳山候車</td><td>36.8°C / 68%</td><td>10</td><td>-4.4°C</td><td>1,545 W / 192 W</td><td>8,728 kg CO₂e</td></tr>
+              <tr><td>台中草悟道</td><td>34.0°C / 64%</td><td>8</td><td>-3.9°C</td><td>1,325 W / 156 W</td><td>7,324 kg CO₂e</td></tr>
+            </tbody>
+          </table>
+          <div class="formula-box">
+            <strong>透明公式（可於互動原型逐項驗證）</strong>
+            <p>10 年避免排放 ＝ 年發電量 × 0.494 kg CO₂e/kWh × 9 年延壽 ＋ 片數 × 新品替代與延後破碎之材料抵換。年發電量 ＝ Grade A 片數 × 單片可用出力 × 3.4 h/日 × 0.82 × 320 日。以上皆為模型推估，非實地量測。</p>
+          </div>
+
+          <div class="disclosure-box">
+            <strong>AI 使用透明揭露（依比賽簡章規範）</strong>
+            <p class="small">
+              本作品核心創意、台灣高濕防悶熱規則與安全分級門檻皆由參賽者主導設計；開發過程中運用生成式 AI 協助撰寫前端模擬器程式與圖表排版整理，並已完整記錄於「AI 使用揭露申明書」。
+            </p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-filter]");
+    const boards = document.querySelectorAll(".a2-board");
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        for (const b of buttons) b.classList.remove("active");
+        btn.classList.add("active");
+        const val = btn.dataset.filter;
+        for (const board of boards) {
+          board.style.display = val === "all" || board.dataset.board === val ? "flex" : "none";
+        }
+      });
+    }
+    document.getElementById("print-boards-btn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
