@@ -121,6 +121,8 @@ body {
 }
 
 .board-meta {
+  white-space: nowrap;
+  flex: none;
   text-align: right;
   display: flex;
   flex-direction: column;
@@ -355,6 +357,10 @@ body {
 .why-grid > div { background: #faf8f2; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
 .why-grid strong { font-size: 13.5px; color: var(--forest); }
 .why-grid p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; }
+
+.qr-box { display: flex; align-items: center; gap: 6px; flex: none; margin-left: auto; margin-right: 14px; font-size: 11px; line-height: 1.3; text-align: left; white-space: nowrap; }
+.qr-box img { width: 54px; height: 54px; border: 1px solid var(--ink); padding: 2px; background: #fff; image-rendering: pixelated; }
+header:has(.qr-box) { align-items: center; }
 
 @page {
   size: 594mm 420mm;
